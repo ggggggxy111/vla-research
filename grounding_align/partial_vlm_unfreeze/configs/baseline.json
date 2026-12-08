@@ -1,0 +1,7 @@
+{
+  "variant": "baseline",
+  "text_top_k": 0,
+  "train_connector": false,
+  "vision_top_k": 0,
+  "vlm_lr_scale": 0.1
+}

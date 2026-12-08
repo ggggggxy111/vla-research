@@ -1,0 +1,36 @@
+name: Configuration checks
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  configuration:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Check Python syntax
+        run: |
+          python - <<'PY'
+          import ast
+          from pathlib import Path
+          for path in Path("grounding_align").rglob("*.py"):
+              ast.parse(path.read_text(encoding="utf-8"), filename=str(path))
+          PY
+      - name: Check Bash syntax
+        run: bash -n grounding_align/partial_vlm_unfreeze/scripts/run.sh
+      - name: Check experiment configuration
+        env:
+          PYTHONPATH: grounding_align/partial_vlm_unfreeze/src
+        run: |
+          python -m unittest discover -s grounding_align/partial_vlm_unfreeze/tests -p test_experiment.py -v
+          python grounding_align/train_partial_vlm_unfreeze.py \
+            --common grounding_align/partial_vlm_unfreeze/configs/common.json \
+            --variant grounding_align/partial_vlm_unfreeze/configs/b1.json \
+            --dataset-root /example/dataset --gpu 0 --mode smoke --print-plan

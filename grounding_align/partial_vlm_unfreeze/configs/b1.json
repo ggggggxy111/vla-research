@@ -1,0 +1,7 @@
+{
+  "variant": "b1",
+  "text_top_k": 2,
+  "train_connector": false,
+  "vision_top_k": 0,
+  "vlm_lr_scale": 0.1
+}

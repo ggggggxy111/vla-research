@@ -1,0 +1,17 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+.env
+outputs/
+checkpoints/
+*.safetensors
+*.tar
+*.tar.gz
+.pytest_cache/
+.env.*
+!.env.example
+*.log
+*.bundle
+.DS_Store
+Thumbs.db
